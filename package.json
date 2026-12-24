@@ -1,0 +1,145 @@
+{
+	"name": "quick-open-html",
+	"displayName": "Quick Open HTML",
+	"description": "Opens HTML files in VS Code's integrated browser, also in WSL and other remote windows.",
+	"version": "0.1.0",
+	"publisher": "huntertran",
+	"icon": "media/icon.png",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/huntertran/quick-open-html.git"
+	},
+	"homepage": "https://github.com/huntertran/quick-open-html#readme",
+	"bugs": {
+		"url": "https://github.com/huntertran/quick-open-html/issues"
+	},
+	"engines": {
+		"vscode": "^1.151.0"
+	},
+	"categories": [
+		"Visualization",
+		"Other"
+	],
+	"extensionKind": [
+		"workspace"
+	],
+	"main": "./dist/extension.js",
+	"activationEvents": [],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": false,
+			"description": "A preview runs the scripts of the HTML file."
+		},
+		"virtualWorkspaces": false
+	},
+	"contributes": {
+		"customEditors": [
+			{
+				"viewType": "quickOpenHtml.opener",
+				"displayName": "Quick Open HTML (Integrated Browser)",
+				"selector": [
+					{ "filenamePattern": "*.html" },
+					{ "filenamePattern": "*.htm" }
+				],
+				"priority": "default",
+				"when": "config.quickOpenHtml.openOnClick"
+			}
+		],
+		"commands": [
+			{
+				"command": "quickOpenHtml.open",
+				"title": "Open Preview",
+				"category": "Quick Open HTML",
+				"icon": "$(globe)"
+			},
+			{
+				"command": "quickOpenHtml.openSource",
+				"title": "Open Source",
+				"category": "Quick Open HTML",
+				"icon": "$(go-to-file)"
+			},
+			{
+				"command": "quickOpenHtml.showLog",
+				"title": "Show Log",
+				"category": "Quick Open HTML"
+			}
+		],
+		"menus": {
+			"editor/title": [
+				{
+					"command": "quickOpenHtml.openSource",
+					"when": "quickOpenHtml.previewActive",
+					"group": "navigation"
+				},
+				{
+					"command": "quickOpenHtml.open",
+					"when": "resourceScheme == file && resourceExtname =~ /^\\.html?$/i && !isInDiffEditor",
+					"group": "navigation"
+				}
+			],
+			"explorer/context": [
+				{
+					"command": "quickOpenHtml.open",
+					"when": "resourceScheme == file && resourceExtname =~ /^\\.html?$/i",
+					"group": "navigation@30"
+				},
+				{
+					"command": "quickOpenHtml.openSource",
+					"when": "resourceScheme == file && resourceExtname =~ /^\\.html?$/i",
+					"group": "navigation@31"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Quick Open HTML",
+			"properties": {
+				"quickOpenHtml.openOnClick": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Open `.html` files in the integrated browser instead of the text editor. Diffs always stay text."
+				},
+				"quickOpenHtml.additionalExtensions": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"pattern": "^\\.?[A-Za-z0-9]+$"
+					},
+					"default": [],
+					"markdownDescription": "More file types that a page may load, for example `json`. By default only pages, styles, scripts, images, fonts, audio and video are served, because data files can hold private information."
+				}
+			}
+		},
+		"configurationDefaults": {
+			"remote.portsAttributes": {
+				"47610-47699": {
+					"label": "Quick Open HTML",
+					"onAutoForward": "ignore"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run check-types && node esbuild.mjs --production",
+		"build": "node esbuild.mjs",
+		"watch": "node esbuild.mjs --watch",
+		"check-types": "tsc --noEmit -p .",
+		"pretest": "npm run build && node esbuild.mjs --tests",
+		"test": "npm run test:unit && npm run test:integration",
+		"test:unit": "mocha \"out/test/unit/**/*.test.js\"",
+		"test:integration": "vscode-test",
+		"package": "vsce package --no-dependencies"
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^22.0.0",
+		"@types/vscode": "~1.150.0",
+		"@vscode/test-cli": "^0.0.16",
+		"@vscode/test-electron": "^3.1.0",
+		"@vscode/vsce": "^4.1.1",
+		"esbuild": "^0.28.2",
+		"mocha": "^12.0.3",
+		"typescript": "^7.1.2"
+	}
+}

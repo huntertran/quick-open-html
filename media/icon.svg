@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Quick Open HTML</title>
+  <defs>
+    <clipPath id="window"><rect x="8" y="8" width="240" height="240" rx="48"/></clipPath>
+  </defs>
+  <!-- Browser window -->
+  <g clip-path="url(#window)">
+    <rect x="8" y="8" width="240" height="240" fill="#E8502A"/>
+    <rect x="8" y="8" width="240" height="56" fill="#B93815"/>
+  </g>
+  <g fill="#FFF4EA">
+    <circle cx="52" cy="37" r="9"/>
+    <circle cx="80" cy="37" r="9"/>
+    <circle cx="108" cy="37" r="9"/>
+  </g>
+  <!-- Tag brackets that double as eyelids -->
+  <g fill="none" stroke="#FFF4EA" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 106 L38 156 L88 206"/>
+    <path d="M168 106 L218 156 L168 206"/>
+  </g>
+  <!-- Iris -->
+  <circle cx="128" cy="156" r="35" fill="#FFF4EA"/>
+  <circle cx="128" cy="156" r="18" fill="#3A1409"/>
+  <circle cx="135" cy="149" r="6" fill="#FFF4EA"/>
+</svg>
