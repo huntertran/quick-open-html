@@ -27,3 +27,5 @@ Hidden files and data files such as `.json` are refused. Allow more types with `
 ## Development
 
 `npm test` runs everything. On a Windows drive in WSL, set `VSCODE_TEST_PATH` to the `code` binary of a VS Code copy on the Linux disk. `F5` starts a window with the extension.
+
+To release, change the version with `npm version <version> --no-git-tag-version`, commit it, and push a tag with the same number, such as `v0.1.1`. The [publish workflow](https://github.com/huntertran/quick-open-html/blob/main/.github/workflows/publish.yml) tests, packages and publishes it.
